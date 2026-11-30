@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smtp_log" resource="default" engine="innodb" comment="Sent emails">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true" comment="The identifier of the log"/>
+        <column xsi:type="text" name="from" nullable="true" comment="From"/>
+        <column xsi:type="text" name="sender" nullable="true" comment="Sender"/>
+        <column xsi:type="text" name="to" nullable="true" comment="To"/>
+        <column xsi:type="text" name="cc" nullable="true" comment="Cc"/>
+        <column xsi:type="text" name="bcc" nullable="true" comment="Bcc"/>
+        <column xsi:type="text" name="reply_to" nullable="true" comment="Reply-To"/>
+        <column xsi:type="varchar" name="subject" length="255" nullable="true" comment="Subject"/>
+        <column xsi:type="varchar" name="encoding" length="255" nullable="true" comment="Encoding"/>
+        <column xsi:type="varchar" name="type" length="255" nullable="true" comment="Content Type"/>
+        <column xsi:type="mediumtext" name="body" nullable="true" comment="Content"/>
+        <column xsi:type="smallint" name="status" unsigned="false" nullable="true" comment="Status"/>
+        <column xsi:type="varchar" name="server" length="255" nullable="true" comment="Server that sent the email"/>
+        <column xsi:type="text" name="message" nullable="true" comment="Errors"/>
+        <column xsi:type="datetime" name="created_at" nullable="false" comment="Created At"/>
+        <column xsi:type="datetime" name="updated_at" nullable="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <index referenceId="SMTP_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

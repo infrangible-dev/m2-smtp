@@ -2,31 +2,32 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
-        <section id="infrangible_smtp" translate="label" type="text" sortOrder="790" showInDefault="1" showInWebsite="0" showInStore="0">
+        <section id="infrangible_smtp" translate="label" type="text" sortOrder="790" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>SMTP</label>
             <tab>infrangible</tab>
             <resource>Infrangible_Smtp::config_infrangible_smtp</resource>
             <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>General</label>
-                <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Enable</label>
+                    <comment>Sends the emails through the enabled servers in their order and logs them. Without enabled servers, Magento sends them as usual and they are only logged.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="system_fallback" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Allow system fallback</label>
+                <field id="system_fallback" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow System Fallback</label>
+                    <comment>If no server could send an email, Magento sends it as usual.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>If sending by any server fails, use the default Magento sending.</comment>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
             </group>
-            <group id="server" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="1">
+            <group id="server" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Server Priority #1</label>
                 <depends>
                     <field id="infrangible_smtp/general/enable">1</field>
@@ -34,9 +35,6 @@
                 <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Enable</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <depends>
-                        <field id="infrangible_smtp/general/enable">1</field>
-                    </depends>
                 </field>
                 <field id="host" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Host</label>
@@ -44,40 +42,43 @@
                         <field id="enable">1</field>
                     </depends>
                 </field>
-                <field id="port" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="port" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Port</label>
+                    <comment>Usually 587 for STARTTLS and 465 for SSL/TLS.</comment>
+                    <validate>validate-digits validate-digits-range digits-range-1-65535</validate>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="ssl" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>SSL</label>
+                    <label>Encryption</label>
                     <source_model>Infrangible\Smtp\Model\Config\Source\Ssl</source_model>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="connection_class" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Connection class</label>
+                    <label>Authentication</label>
                     <source_model>Infrangible\Smtp\Model\Config\Source\ConnectionClass</source_model>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="username" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>User name</label>
+                    <label>User Name</label>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="password" translate="label" type="obscure" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Password</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
             </group>
-            <group id="server2" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="1">
+            <group id="server2" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Server Priority #2</label>
                 <depends>
                     <field id="infrangible_smtp/general/enable">1</field>
@@ -85,9 +86,6 @@
                 <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Enable</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <depends>
-                        <field id="infrangible_smtp/general/enable">1</field>
-                    </depends>
                 </field>
                 <field id="host" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Host</label>
@@ -95,44 +93,57 @@
                         <field id="enable">1</field>
                     </depends>
                 </field>
-                <field id="port" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="port" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Port</label>
+                    <comment>Usually 587 for STARTTLS and 465 for SSL/TLS.</comment>
+                    <validate>validate-digits validate-digits-range digits-range-1-65535</validate>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="ssl" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>SSL</label>
+                    <label>Encryption</label>
                     <source_model>Infrangible\Smtp\Model\Config\Source\Ssl</source_model>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="connection_class" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Connection class</label>
+                    <label>Authentication</label>
                     <source_model>Infrangible\Smtp\Model\Config\Source\ConnectionClass</source_model>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
                 <field id="username" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>User name</label>
+                    <label>User Name</label>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
-                <field id="password" translate="label" type="password" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="password" translate="label" type="obscure" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Password</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
             </group>
-            <group id="test_mail" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <group id="log" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Log</label>
+                <field id="store_body" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Store Content</label>
+                    <comment>Stores the content of the emails in the log. The content contains personal data of the customers. Switching it off removes the stored content with the nightly cleanup.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Retention in Days</label>
+                    <comment>Log entries older than this are deleted every night. 0 keeps them.</comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+            </group>
+            <group id="test_mail" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Test Mail</label>
-                <depends>
-                    <field id="infrangible_smtp/general/enable">1</field>
-                </depends>
                 <field id="server" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Server</label>
                     <options>
@@ -144,18 +155,17 @@
                     <label>Sender</label>
                     <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
                 </field>
-                <field id="receiver" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="receiver" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Receiver</label>
+                    <comment>Separate several addresses with a semicolon.</comment>
                 </field>
-                <field id="send" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="send" translate="label button_label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Send Test Mail</label>
                     <button_label>Send</button_label>
+                    <comment>Sends through the selected server with the settings entered above, before they are saved.</comment>
                     <button_url>infrangible_smtp/smtp/mail</button_url>
                     <attribute type="data_html_ids">infrangible_smtp_general_enable,infrangible_smtp_server_enable,infrangible_smtp_server_host,infrangible_smtp_server_port,infrangible_smtp_server_ssl,infrangible_smtp_server_connection_class,infrangible_smtp_server_username,infrangible_smtp_server_password,infrangible_smtp_server2_enable,infrangible_smtp_server2_host,infrangible_smtp_server2_port,infrangible_smtp_server2_ssl,infrangible_smtp_server2_connection_class,infrangible_smtp_server2_username,infrangible_smtp_server2_password,infrangible_smtp_test_mail_server,infrangible_smtp_test_mail_sender,infrangible_smtp_test_mail_receiver</attribute>
                     <frontend_model>Infrangible\Core\Block\Adminhtml\System\Config\Form\AjaxButton</frontend_model>
-                    <depends>
-                        <field id="enable">1</field>
-                    </depends>
                 </field>
             </group>
         </section>

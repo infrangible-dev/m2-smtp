@@ -2,11 +2,19 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Magento\Framework\Mail\TransportInterface">
-        <plugin name="Infrangible_Smtp" type="Infrangible\Smtp\Plugin\TransportInterface" sortOrder="1" disabled="false"/>
+        <plugin name="infrangible_smtp" type="Infrangible\Smtp\Plugin\Framework\Mail\Transport" sortOrder="1"/>
+    </type>
+    <type name="Infrangible\Smtp\Model\Mailer">
+        <arguments>
+            <argument name="senders" xsi:type="array">
+                <item name="symfony" xsi:type="object">Infrangible\Smtp\Model\Sender\SymfonySender</item>
+                <item name="laminas" xsi:type="object">Infrangible\Smtp\Model\Sender\LaminasSender</item>
+            </argument>
+        </arguments>
     </type>
 </config>

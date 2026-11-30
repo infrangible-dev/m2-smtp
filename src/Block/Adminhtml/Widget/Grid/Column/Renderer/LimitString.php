@@ -2,44 +2,63 @@
 
 declare(strict_types=1);
 
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
 namespace Infrangible\Smtp\Block\Adminhtml\Widget\Grid\Column\Renderer;
 
 use FeWeDev\Base\Strings;
-use Infrangible\Smtp\Model\Log;
 use Magento\Backend\Block\Context;
 use Magento\Backend\Block\Widget\Grid\Column\Renderer\AbstractRenderer;
 use Magento\Framework\DataObject;
 
 /**
- * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
- * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ * Shows a value of the log shortened to a maximum length.
  */
 abstract class LimitString extends AbstractRenderer
 {
-    /** @var Strings */
-    protected $strings;
-
-    public function __construct(Context $context, Strings $strings, array $data = [])
+    /**
+     * @param Context $context
+     * @param Strings $strings
+     * @param array   $data
+     *
+     * @phpstan-param array<string, mixed> $data
+     */
+    public function __construct(Context $context, private readonly Strings $strings, array $data = [])
     {
-        parent::__construct(
-            $context,
-            $data
-        );
-
-        $this->strings = $strings;
+        parent::__construct($context, $data);
     }
 
+    /**
+     * Returns the escaped and shortened value.
+     *
+     * @param DataObject $row
+     *
+     * @return string
+     */
     public function render(DataObject $row): string
     {
-        /** @var Log $row */
-        return htmlentities($this->strings->cutString(
-            $this->getValue($row),
-            $this->getSize()
-        ));
+        $value = $row->getData($this->getFieldName());
+
+        return $this->_escaper->escapeHtml(
+            $this->strings->cutString(is_scalar($value) ? (string)$value : '', $this->getSize())
+        );
     }
 
-    abstract protected function getValue(Log $row): string;
+    /**
+     * Returns the name of the field.
+     *
+     * @return string
+     */
+    abstract protected function getFieldName(): string;
 
+    /**
+     * Returns the maximum length.
+     *
+     * @return int
+     */
     abstract protected function getSize(): int;
 }

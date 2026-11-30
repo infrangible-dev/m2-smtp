@@ -1,26 +1,34 @@
 <?php
 
-namespace Infrangible\Smtp\Model\Config\Source;
-
-use Magento\Framework\Data\OptionSourceInterface;
+declare(strict_types=1);
 
 /**
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
-class Ssl
-    implements OptionSourceInterface
+
+namespace Infrangible\Smtp\Model\Config\Source;
+
+use Infrangible\Smtp\Model\Server;
+use Magento\Framework\Data\OptionSourceInterface;
+
+/**
+ * The encryption of the connection to a server.
+ */
+class Ssl implements OptionSourceInterface
 {
     /**
-     * @return array[]
+     * Returns the options.
+     *
+     * @return array<int, array{value: string, label: string}>
      */
     public function toOptionArray(): array
     {
         return [
-            ['value' => '', 'label' => __('None')],
-            ['value' => 'tls', 'label' => 'tls'],
-            ['value' => 'ssl', 'label' => 'ssl']
+            ['value' => Server::SECURITY_NONE, 'label' => __('None')->render()],
+            ['value' => Server::SECURITY_TLS, 'label' => __('STARTTLS')->render()],
+            ['value' => Server::SECURITY_SSL, 'label' => __('SSL/TLS')->render()]
         ];
     }
 }
